@@ -1,57 +1,241 @@
-# Awlawiya | Software Engineering Practices for AI Systems
+# Awlawiya: Student Struggle Risk Prediction & Priority Scoring
 
-**Start with one notebook. Finish with a verified model service.** You will build a FastAPI API, run it with Docker Compose, and use GitHub Actions to publish and check the same project. This is a three-day workshop for learners who know basic Python. No fixed class hours and no separate capstone. Free Google and GitHub accounts are enough for the workshop path. You do not need a paid plan, a model API key, a personal access token, a GPU, or a billing setup.
+## Project Overview
 
-**[Open in Colab · Start here](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=start)** · [Jump to the daily Colab labs](#2-build-and-verify) · [Optional technical self-check](#4-optional-technical-self-check) · [Optional videos by day](VIDEOS.md)
+During my training at SDAIA Academy, I worked on Awlawiya, a machine learning service that predicts student struggle risk (normal or high) and calculates priority scores based on academic delay indicators.
 
-[![Open student website](docs/assets/open-student-website.svg)](https://almiyead-rgb.github.io/awlawiya-ai-software-workshop/)
+The project is based on starter code provided by the workshop instructor. Throughout the three-day workshop, I reviewed, modified, tested, and improved the provided code while learning about FastAPI, Docker, and CI/CD using GitHub Actions.
 
-[Create your own learner repository](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop/generate)
+## Data
 
-**Student guides:** [Set up, name, connect and save](STUDENT_GUIDE.md) · [README template](templates/LEARNER_README.md) · [Architecture template](templates/LEARNER_ARCHITECTURE.md) · [Final check and handoff](SUBMISSION.md#copyable-handoff) · [Evidence rubric and example](RUBRIC.md)
+The project uses 400 synthetic teaching examples with random seed 204.
 
-## 1. Set up once
+| Feature | Description | Type |
+|---|---|---|
+| `days_late` | Number of days late (0–720) | Float |
+| `missed_classes` | Number of missed classes (0–30) | Integer |
+| `failed_midterm` | Whether the student failed the midterm | Boolean |
 
-1. Get the instructor's workshop repository. Use **Use this template → Create a new repository** if offered, or create a repository from the full starter package with your instructor. Use a **private** learner repository unless you have permission to publish.
-2. In your repository, create `workshop/<your-id>` from `main`. Enable GitHub Actions if necessary. Ask the instructor how to grant review access privately. Never use the instructor's branch for your commits.
-3. Open `notebooks/Awlawiya.ipynb` in Colab, then choose **File → Save a copy in Drive** once. Upload the file from the starter package if the GitHub viewer cannot open a private notebook. Keep that one Drive copy for all three days. Run the Setup cell.
-4. Before class, add a short Markdown note in your Drive copy (for example, `Day 1 setup check`), then save it to your branch, path `notebooks/Awlawiya.ipynb`, using **File → Save a copy in GitHub**. Approve the official Colab integration only if your account permits it. Match the commit SHA in GitHub History and in the green Actions run. This checks Colab, GitHub access, and the Day 1 Python environment.
-5. Standard GitHub-hosted runners are free on public repositories. Private repositories use the account’s included allowance and policies. If Actions is blocked or the allowance is exhausted, use the instructor’s approved training repository instead of enabling billing or changing visibility. The instructor should independently test a learner-equivalent run of Docker, publishing, and reviewer package access. If student accounts cannot publish a package, arrange a permitted training repository before Day 3. Do not make a private repository public to fix a permission problem.
+The dataset is synthetic and does not contain real student records.
 
-[Open the notebook file](notebooks/Awlawiya.ipynb) · [Workshop page source](docs/index.html)
+## Model
 
-## 2. Build and verify
+- Model: Linear scoring model with sigmoid
+- Model version: `synthetic-lr-v1`
+- Model file: `model/priority.json`
+- Score range: 0 to 1
+- Decision threshold: 0.5
 
-Click a lab below to jump straight to its instructions and code in Colab. These links open the public starter for reference. Save a Drive copy once, then do all three days in that same editable copy.
+A score greater than or equal to 0.5 indicates high risk; otherwise, the risk is normal.
 
-| Stage | Open the lab in Colab | You're ready to move on when… | Optional videos |
-|---|---|---|---|
-| **Day 1** | [D1.A: API contract](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d1a) · [D1.B: service architecture and settings](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d1b) · [D1.C: testing and first commit](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d1c) | Your valid request scores, invalid data returns 422, and the Day 1 check is green. | [Day 1 videos](VIDEOS.md#day-1) |
-| **Day 2** | [D2.A: Dockerfile](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d2a) · [D2.B: Compose readiness](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d2b) · [D2.C: behavior tests and real Compose](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d2c) | Compose reports both classes and invalid input=422 over HTTP; the live port mapping and image title are verified. | [Day 2 videos](VIDEOS.md#day-2) |
-| **Day 3** | [D3.A: CI regression and repair](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d3a) · [D3.B: code review](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d3b) · [D3.C: release and staging](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d3c) | Staging passes after pulling the published digest in a fresh runner. | [Day 3 videos](VIDEOS.md#day-3) |
+The score is not a calibrated probability.
 
-Read the [course plan](COURSE_PLAN.md), [slide outline and lab map](docs/slides.txt), the [reference results](RUN_RESULTS.md), [daily glossary](GLOSSARY.md), [review and submission checklist](SUBMISSION.md), and [fix common issues](TROUBLESHOOTING.md).
+## What I Learned & Practiced
 
-## 3. Save once per checkpoint (or more often)
+- Understanding the structure of a machine learning service.
+- Reviewing and modifying the provided starter code.
+- Understanding API contracts and input validation.
+- Testing student risk predictions and priority scores.
+- Understanding error handling and model availability.
+- Modifying Docker and Docker Compose configurations.
+- Practicing automated testing using GitHub Actions.
+- Working with pull requests, code reviews, and releases.
 
-- **Ctrl+S** saves your current file to Drive. **File → Save a copy in GitHub** writes your snapshot and commit to the same branch and path. No command line or manual Git credential is required for this route. Verify the commit in GitHub and wait for its Actions result.
-- If OAuth is restricted, use **File → Download → Download .ipynb**, then replace the same notebook file on your workshop branch through GitHub and commit. Keep the Drive copy as the source of truth.
-- At each session, reopen your **Drive copy**, run Setup, then run the file cells through the current day. Update the `STAGE` marker at the relevant checkpoint. Project code in scratch cells or runtime-only files is not transferred.
+## Key Capabilities
 
-## 4. Optional technical self-check
+- Student Risk & Priority Scoring
+- Input Validation & Error Handling (422 / 503)
+- Automated Testing & PR Checks
+- Docker Deployment & Smoke Testing
+- CI/CD & Release Validation
 
-**[Open the Stage 3 technical self-check in Colab](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/main/notebooks/Awlawiya_Technical_Self_Check_v2.ipynb)** · [Notebook file on GitHub](notebooks/Awlawiya_Technical_Self_Check_v2.ipynb)
+## Technologies Used
 
-After completing Day 3, download your final `Awlawiya.ipynb` with `STAGE = 3` (preferably from the commit you intend to submit). Open the self-check separately in Colab, run its code cell, and select your own final notebook. A report identifies passed checks, missing evidence, and suggested fixes. Do not paste the checker into your project or upload someone else's notebook.
+- Python
+- FastAPI
+- Pydantic
+- Docker
+- Docker Compose
+- Pytest
+- Ruff
+- Mypy
+- GitHub Actions
+- Google Colab
 
-This optional tool checks up to **45 local technical points** under the workshop's proposed breakdown. The other **35 technical points** require external evidence or instructor review, and the **20 administrative points** are excluded. The report is **not your final grade** and does not replace Docker, Actions, release, or submission evidence. See [the handoff checklist](SUBMISSION.md#copyable-handoff).
+## Quick Links
 
-## Why Colab and GitHub Actions?
+- [Google Colab Notebook](https://colab.research.google.com/drive/1y-raPY2qiBAkMqmFEgqdfnSiHZUCGalM)
+- [GitHub Repository](https://github.com/athebiah-hub/Awlawiya-athebyah-)
+- [GitHub Actions](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions)
+- [Commit History](https://github.com/athebiah-hub/Awlawiya-athebyah-/commits/main)
+- [Pull Request #1](https://github.com/athebiah-hub/Awlawiya-athebyah-/pull/1)
+- [Release v1.0.1](https://github.com/athebiah-hub/Awlawiya-athebyah-/releases/tag/v1.0.1)
 
-The notebook is your editable source. Actions extracts only literal, marked project files, not arbitrary notebook execution cells. It exercises the real Python app, Docker and Compose, and publishes/pulls the final image. The artifact from a green run contains the generated multi-file service; you do not have to manually copy every Python file to GitHub. The source notebook already contains future-day scaffolding; the milestone marker controls which files and checks are active.
+## Project Evidence
 
-## Course alignment and sources
+- [Day 1 – API](LINK_4)
+- [Day 2 – Docker Compose](LINK_5)
+- [Day 3 – CI/CD](LINK_22)
+- [Red Run – Before Fix](LINK_8)
+- [Green Run – After Fix](LINK_22)
+- [Pull Request #1](https://github.com/athebiah-hub/Awlawiya-athebyah-/pull/1)
+- [Final Main Run](LINK_37)
+- [Release v1.0.1](https://github.com/athebiah-hub/Awlawiya-athebyah-/releases/tag/v1.0.1)
+- [Staging Validation](LINK_38)
+- [Stage 3 Artifact](LINK_38)
 
-The Academy's [AE-204](https://sdaiaacademy.github.io/ae-204/) provides the workshop practice of identifying a change, implementing it, checking acceptance evidence, and reviewing it before merge. This original workshop is not the AE-204 syllabus and does not reproduce Academy lab materials. The mock support domain and data are synthetic.
 
-[FastAPI lifecycle testing](https://fastapi.tiangolo.com/advanced/testing-events/) · [Compose readiness](https://docs.docker.com/compose/how-tos/startup-order/) · [GitHub Actions image publication](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Colab FAQ](https://research.google.com/colaboratory/faq.html)
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Checks service availability |
+| GET | `/ready` | Checks model readiness |
+| POST | `/v1/predict` | Predicts student risk and priority score |
+
+### Example Request
+
+```json
+{
+  "days_late": 2,
+  "missed_classes": 0,
+  "failed_midterm": false
+}
+```
+
+### Example Response
+
+```json
+{
+  "risk": "normal",
+  "score": 0.004084,
+  "model_version": "synthetic-lr-v1"
+}
+```
+
+### Error Handling
+
+| Status Code | Description |
+|---|---|
+| 200 | Successful request |
+| 422 | Invalid input |
+| 503 | Model unavailable |
+
+## Project Structure
+
+```text
+Awlawiya/
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── domain.py
+│   ├── model_adapter.py
+│   └── settings.py
+│
+├── model/
+│   └── priority.json
+│
+├── tests/
+│   ├── test_core.py
+│   ├── test_api.py
+│   └── test_behavior.py
+│
+├── scripts/
+│   └── smoke.py
+│
+├── Dockerfile
+├── compose.yaml
+├── .dockerignore
+├── .env.example
+├── requirements.txt
+├── requirements-dev.txt
+├── pyproject.toml
+├── REVIEW.md
+└── README.md
+```
+
+## Run the Project
+
+Clone the repository:
+
+```bash
+git clone https://github.com/athebiah-hub/Awlawiya-athebyah-.git
+cd Awlawiya-athebyah-
+```
+
+Run using Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+API documentation:
+
+http://127.0.0.1:8081/docs
+
+## Testing & Code Quality
+
+Install the development dependencies:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Run the tests:
+
+```bash
+python -m pytest -q
+```
+
+Run code quality checks:
+
+```bash
+ruff check app tests scripts
+ruff format --check app tests scripts
+mypy app
+```
+
+## GitHub Actions – CI/CD
+
+During the workshop, I practiced working with an automated pipeline that includes:
+
+- Python source compilation
+- Ruff linting and formatting
+- Mypy type checking
+- Pytest automated testing
+- Docker image build
+- Docker Compose readiness checks
+- HTTP smoke testing
+- Release and staging validation
+
+### Workflow Evidence
+
+- [GitHub Actions Runs](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions)
+- [Pull Request #1](https://github.com/athebiah-hub/Awlawiya-athebyah-/pull/1)
+- [Commit History](https://github.com/athebiah-hub/Awlawiya-athebyah-/commits/main)
+- [Release v1.0.1](https://github.com/athebiah-hub/Awlawiya-athebyah-/releases/tag/v1.0.1)
+
+## Final Results
+
+- 13 automated tests passed.
+- Ruff linting and formatting checks passed.
+- Mypy type checking passed.
+- Docker readiness and smoke tests passed.
+- Pull Request #1 merged successfully.
+- Release v1.0.1 published.
+- Staging validation passed.
+
+## Project Limitations
+
+This project uses synthetic teaching data for educational purposes. The tests verify software behavior and API functionality but do not establish real-world prediction accuracy.
+
+## Training-program attribution
+
+This project was completed as part of the **Software Engineering Practices for AI Systems** workshop, delivered by **SDAIA Academy** as a three-day training program. Session: **December 2026**.
+
+The starter code was provided by the workshop instructor. During the training, I reviewed, modified, and tested the provided code.
+
+Training-program reference: [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy).
+
+#SDAIAAcademy
