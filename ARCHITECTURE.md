@@ -113,5 +113,8 @@ workshop at SDAIA Academy.
 
 The starter code was provided by the workshop instructor
 and was reviewed, modified, and tested during the training.
+Training-program reference: [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy).
+
+#SDAIAAcademy
 
 #SDAIAAcademy
