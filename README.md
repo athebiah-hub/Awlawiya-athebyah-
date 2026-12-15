@@ -73,17 +73,15 @@ The score is not a calibrated probability.
 
 ## Project Evidence
 
-- [Day 1 – API](LINK_4)
-- [Day 2 – Docker Compose](LINK_5)
-- [Day 3 – CI/CD](LINK_22)
-- [Red Run – Before Fix](LINK_8)
-- [Green Run – After Fix](LINK_22)
-- [Pull Request #1](https://github.com/athebiah-hub/Awlawiya-athebyah-/pull/1)
-- [Final Main Run](LINK_37)
-- [Release v1.0.1](https://github.com/athebiah-hub/Awlawiya-athebyah-/releases/tag/v1.0.1)
-- [Staging Validation](LINK_38)
-- [Stage 3 Artifact](LINK_38)
+## Project Evidence
 
+- [Pull Request #1](https://github.com/athebiah-hub/Awlawiya-athebyah-/pull/1)
+- [Red run (intended failure)](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions/runs/49575128588)
+- [Green run (after fix)](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions/runs/49591378737)
+- [Day 2 – Docker Compose](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions/runs/49571669647)
+- [Final main run](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions/runs/49592814479)
+- [Release v1.0.1](https://github.com/athebiah-hub/Awlawiya-athebyah-/releases/tag/v1.0.1)
+- [Tag run: staging and stage-3 artifact](https://github.com/athebiah-hub/Awlawiya-athebyah-/actions/runs/49621549442)
 
 ## API Endpoints
 
